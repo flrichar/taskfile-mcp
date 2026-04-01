@@ -8,7 +8,9 @@
 
 * Work in progress, under heavy testing, evalaution and development.
 
-## mcp-proxy
+* Integrates with Rancher 2.13 AI Assistant "Liz" as an MCP / AI Agent, [bring your own MCP.](https://documentation.suse.com/cloudnative/rancher-ai/latest/en/how-tos/how-to-admin.html#bring-your-own-mcp)
+
+### mcp-proxy
 
 * See https://www.npmjs.com/package/mcp-proxy?activeTab=readme
 * Deployment defined flags -

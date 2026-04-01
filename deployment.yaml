@@ -14,9 +14,9 @@ spec:
     spec:
       containers:
       - name: mcp-server
-        image: flrichar/mcp-taskfile:v0.1.1
+        image: flrichar/mcp-taskfile:v0.1.2  # upstream project evolving
         
-        # 1. We dynamically set the proxy port to 9000
+        # 1. We dynamically set the proxy port to 9000, or 8080
         # 2. We tell the proxy to run 'mcp-taskfile-server'
         # 3. We pass custom flags (like a specific dir) directly to the go binary
         args: 

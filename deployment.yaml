@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taskfile-mcp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: taskfile-mcp
+  template:
+    metadata:
+      labels:
+        app: taskfile-mcp
+    spec:
+      containers:
+      - name: mcp-server
+        image: flrichar/mcp-taskfile:v0.1.1
+        
+        # 1. We dynamically set the proxy port to 9000
+        # 2. We tell the proxy to run 'mcp-taskfile-server'
+        # 3. We pass custom flags (like a specific dir) directly to the go binary
+        args: 
+          - "--port"
+          - "8080"
+          - "--server"
+          - "stream"
+          - "--stateless"
+          - "--"
+          - "mcp-taskfile-server"
+
+        ports:
+        - containerPort: 8080
+        
+        # Environment variables are automatically passed down to the go binary!
+        env:
+        - name: TASK_ENV
+          value: "production"
+        - name: AWS_REGION
+          value: "us-east-1"
+        
+        volumeMounts:
+        - name: taskfile-volume
+          mountPath: /app/Taskfile.yml
+          subPath: Taskfile.yml
+
+      volumes:
+      - name: taskfile-volume
+        configMap:
+          name: mcp-tasks-config
+
